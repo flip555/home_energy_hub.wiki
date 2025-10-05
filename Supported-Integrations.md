@@ -1,0 +1,99 @@
+# Supported Integrations
+
+## Battery Systems
+
+### Seplos V2 BMS
+
+The Seplos V2 BMS integration provides comprehensive monitoring for Seplos V2 battery management systems.
+
+#### Features
+- **Dual Device Support**: Automatically creates separate BMS and Settings devices
+- **Multiple Connection Methods**: USB Serial and Telnet Serial
+- **Comprehensive Sensor Coverage**: 160+ sensors including:
+  - Cell voltages and temperatures
+  - Battery capacity and state of charge
+  - Current, voltage, and power measurements
+  - System alarms and status indicators
+  - Configuration settings and limits
+
+#### Device Organization
+- **BMS Device**: Operational data (voltages, currents, temperatures, alarms)
+- **Settings Device**: Configuration parameters (limits, thresholds, system settings)
+- **Clean Entity Names**: Human-readable names without technical suffixes
+- **Proper Device Info**: Manufacturer, model, and software version details
+
+#### Connection Methods
+- **USB-RS485 Serial**: Direct connection via USB-to-RS485 adapter
+- **Telnet Serial**: Network-based connection via serial-to-telnet bridges
+
+## Energy Monitors
+
+### GEO IHD
+
+The GEO IHD integration provides energy monitoring for GEO in-home displays via HTTP API.
+
+#### Features
+- **Electricity Monitoring**: Real-time power consumption
+- **Gas Monitoring**: Gas usage tracking (if supported by device)
+- **HTTP API**: Network-based communication
+- **Real-time Data**: Live energy usage information
+
+## Connector Types
+
+### USB-RS485 Serial
+- Direct connection to compatible devices
+- Requires physical serial port access
+- Baud rate: 19200 (Seplos V2 standard)
+
+### Telnet Serial
+- Network-based serial connection via telnet
+- Compatible with ser2net, ESP8266/ESP32 serial servers
+- Ideal for remote or network-connected setups
+- Same protocol as USB serial, different transport
+
+### HTTP API
+- RESTful API communication
+- Suitable for network-connected devices with web interfaces
+- Supports authentication and secure connections
+
+## Device Structure
+
+### Seplos V2 Device Organization
+
+#### BMS Device
+- **Operational Data**: Voltages, currents, temperatures, alarms
+- **Real-time Monitoring**: Live battery status and performance
+- **Safety Information**: Alarm states and protection triggers
+
+#### Settings Device
+- **Configuration Parameters**: System limits and thresholds
+- **User Settings**: Configurable parameters and options
+- **System Information**: Firmware versions and device capabilities
+
+### GEO IHD Device Organization
+- **Single Device**: Combined operational and configuration data
+- **Energy Metrics**: Electricity and gas consumption
+- **Real-time Power**: Current power usage measurements
+
+## Integration Comparison
+
+| Integration | Connection Methods | Sensors | Devices | Use Case |
+|-------------|-------------------|---------|---------|----------|
+| Seplos V2 BMS | USB Serial, Telnet | 160+ | 2 (BMS + Settings) | Battery monitoring |
+| GEO IHD | HTTP API | 10+ | 1 | Energy monitoring |
+
+## Adding New Integrations
+
+The modular architecture makes it easy to add new integrations. See the [Development](Development) guide for information on extending the platform.
+
+## Compatibility
+
+### Seplos V2 BMS
+- Compatible with Seplos V2 BMS firmware versions 2.0+
+- Supports single and parallel battery configurations
+- Tested with various Seplos V2-compatible BMS units
+
+### GEO IHD
+- Compatible with GEO IHD devices supporting HTTP API
+- Supports electricity and gas monitoring (device-dependent)
+- Requires network connectivity to IHD device
