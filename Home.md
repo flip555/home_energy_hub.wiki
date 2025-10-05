@@ -9,6 +9,8 @@ Welcome to the Home Energy Hub documentation! This wiki contains comprehensive g
 - [Supported Integrations](Supported-Integrations)
 - [Troubleshooting](Troubleshooting)
 - [Development](Development)
+- [Development Roadmap](Development-Roadmap)
+- [Support & Donations](Social-Media-Donations)
 
 ## Overview
 
@@ -16,21 +18,21 @@ Home Energy Hub is a modular Home Assistant custom component for integrating ene
 
 ### Key Features
 
-- **Modular Design**: Easy to extend with new integrations
+- **Modular Architecture**: Clear separation between connectors, integrations, and core components
 - **Multiple Connection Methods**: USB Serial, Telnet Serial, HTTP API
-- **Comprehensive Monitoring**: 160+ sensors for detailed energy data
+- **Comprehensive Monitoring**: 160+ sensors for detailed battery and energy data
 - **Clean Device Organization**: Separate devices for operational data and settings
-- **Unified Configuration**: Single domain with category-based setup
+- **Extensible Platform**: Easy to add new device integrations
 
 ## Important Notices
 
-### ⚠️ Breaking Changes (v2.0.0+)
+### ⚠️ v2.0.0+ Architecture
 
-This major update includes significant architectural changes. If updating from a previous version:
-
-- Remove existing Home Energy Hub integration entries
-- Re-add the integration with fresh configuration
-- Reconfigure any automations or dashboards using these entities
+This major update introduced a modular architecture with:
+- Clear separation between connectors, integrations, and core components
+- Factory pattern for dynamic connector selection
+- Coordinator pattern for data update coordination
+- Platform pattern for Home Assistant entity implementation
 
 ### ⚠️ Safety Disclaimer
 
@@ -40,7 +42,12 @@ This major update includes significant architectural changes. If updating from a
 
 1. [Install the integration](Installation)
 2. [Configure your devices](Configuration)
-3. [Set up automations and dashboards](Automation-Examples)
+3. [Explore supported integrations](Supported-Integrations)
+4. [Check the development roadmap](Development-Roadmap) for upcoming features
+
+### Support the Project
+- [GitHub Sponsors](https://github.com/sponsors/flip555) - Support ongoing development
+- [Discord Community](https://discord.gg/4eQbPEETBR) - Get help and discuss features
 
 ## License
 

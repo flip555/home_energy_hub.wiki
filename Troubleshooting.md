@@ -147,22 +147,38 @@ logger:
 
 ### Community Support
 
-- **Discord**: Join our [Discord community](https://discord.gg/4eQbPEETBR)
+- **Discord**: Join our [Discord community](https://discord.gg/4eQbPEETBR) for real-time support
 - **GitHub Issues**: Report bugs and feature requests
 - **Documentation**: Check the [wiki](Home) for updated guides
+- **Development Roadmap**: See planned features and updates
+- **Support & Donations**: Help support ongoing development
 
 ### Providing Debug Information
 
 When seeking help, include:
 - Home Assistant version
-- Integration version
+- Integration version (v2.0.0+)
 - Error logs with debug logging enabled
 - Device models and firmware versions
 - Connection method and configuration
+- Any relevant automation or configuration details
 
 ## Known Limitations
 
-- Seplos V2: Maximum 4 battery addresses (0x00-0x03)
-- Telnet Serial: Requires stable network connection
-- USB Serial: May require driver installation on some systems
-- GEO IHD: Dependent on device API availability
+- **Seplos V2**: Maximum 4 battery addresses (0x00-0x03)
+- **Telnet Serial**: Requires stable network connection
+- **USB Serial**: May require driver installation on some systems
+- **GEO IHD**: Dependent on device API availability
+- **Architecture**: v2.0.0+ uses modular design with separate connectors and integrations
+
+## Additional Resources
+
+- [Development Roadmap](Development-Roadmap) - Planned features and future improvements
+- [Support & Donations](Social-Media-Donations) - Ways to support the project
+- [Development Guide](Development) - Technical documentation for contributors
+- [Configuration Guide](Configuration) - Device setup and configuration
+- [Installation Guide](Installation) - Setup instructions and requirements
+
+---
+
+*Having issues not covered here? Check our [Discord community](https://discord.gg/4eQbPEETBR) for real-time support!*

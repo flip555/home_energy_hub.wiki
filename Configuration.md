@@ -2,7 +2,7 @@
 
 ## Overview
 
-Home Energy Hub uses a unified configuration flow with category-based organization. All integrations are configured through the same setup process.
+Home Energy Hub v2.0.0+ uses a unified configuration flow with category-based organization. All integrations are configured through the same setup process using a modular architecture.
 
 ## Adding the Integration
 
@@ -46,10 +46,12 @@ Choose between two connection methods:
 ## Device Categories
 
 ### Battery Systems
-- Seplos V2 BMS
+- **Seplos V2 BMS**: Advanced battery management with 160+ sensors
 
-### Energy Monitors  
-- GEO IHD
+### Energy Monitors
+- **GEO IHD**: Real-time energy consumption monitoring
+
+*Check the [Development Roadmap](Development-Roadmap) for planned future integrations*
 
 ## Configuration Tips
 
@@ -73,4 +75,11 @@ You can add multiple instances of the same integration type with different confi
 After configuration, proceed to:
 - [Supported Integrations](Supported-Integrations) for detailed device information
 - [Troubleshooting](Troubleshooting) if you encounter issues
-- [Automation Examples](Automation-Examples) for usage ideas
+- [Development Roadmap](Development-Roadmap) for upcoming features
+- [Support & Donations](Social-Media-Donations) to support the project
+
+## Getting Help
+
+- [Discord Community](https://discord.gg/4eQbPEETBR) for real-time support
+- [GitHub Issues](https://github.com/flip555/home_energy_hub/issues) for bug reports
+- [Development Guide](Development) for contributing to the project

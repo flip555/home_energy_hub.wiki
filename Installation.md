@@ -22,13 +22,20 @@
 
 - Home Assistant 2023.12.0 or later
 - Python 3.9 or later
-- For Seplos V2 USB Serial: pyserial library
-- For Seplos V2 Telnet: telnetlib (included in Python standard library)
-- For GEO IHD: aiohttp library
+- Required dependencies (automatically installed):
+  - **pymodbus**: Modbus protocol implementation for device communication
+  - **aiohttp**: Asynchronous HTTP client for API integrations
 
 ## Post-Installation
 
 After installation, proceed to the [Configuration Guide](Configuration) to set up your devices.
+
+## Next Steps
+
+- [Configuration Guide](Configuration) - Set up your devices
+- [Supported Integrations](Supported-Integrations) - Explore available devices
+- [Development Roadmap](Development-Roadmap) - See planned features
+- [Support & Donations](Social-Media-Donations) - Support the project
 
 ## Troubleshooting Installation
 
@@ -42,5 +49,12 @@ After installation, proceed to the [Configuration Guide](Configuration) to set u
 - Check that Home Assistant has access to the required system resources
 
 ### Missing Dependencies
-- Install required Python packages via Home Assistant's package management
-- Check the Home Assistant logs for missing dependency errors
+- Required dependencies are automatically installed during setup
+- Check the Home Assistant logs for installation issues
+- Ensure your Home Assistant instance has internet access for package downloads
+
+## Getting Help
+
+- [Discord Community](https://discord.gg/4eQbPEETBR) - Real-time support
+- [Troubleshooting Guide](Troubleshooting) - Common issues and solutions
+- [GitHub Issues](https://github.com/flip555/home_energy_hub/issues) - Bug reports

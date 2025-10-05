@@ -84,7 +84,18 @@ The GEO IHD integration provides energy monitoring for GEO in-home displays via 
 
 ## Adding New Integrations
 
-The modular architecture makes it easy to add new integrations. See the [Development](Development) guide for information on extending the platform.
+The modular v2.0.0+ architecture makes it easy to add new integrations. See the [Development](Development) guide for information on extending the platform.
+
+## Future Integrations
+
+The following integrations are planned for future releases. Check the [Development Roadmap](Development-Roadmap) for the latest status:
+
+- **Seplos V3 BMS**: Enhanced battery management system support
+- **Octopus Energy**: Energy tariff and consumption monitoring
+- **Solar Inverters**: Support for popular solar inverter brands
+- **EV Chargers**: Electric vehicle charging station integration
+
+*Note: These are planned features and not currently implemented in v2.0.0*
 
 ## Compatibility
 
@@ -92,8 +103,17 @@ The modular architecture makes it easy to add new integrations. See the [Develop
 - Compatible with Seplos V2 BMS firmware versions 2.0+
 - Supports single and parallel battery configurations
 - Tested with various Seplos V2-compatible BMS units
+- Requires USB-RS485 adapter or telnet serial bridge
 
 ### GEO IHD
 - Compatible with GEO IHD devices supporting HTTP API
 - Supports electricity and gas monitoring (device-dependent)
 - Requires network connectivity to IHD device
+- Uses asynchronous HTTP requests for real-time data
+
+## Getting Help
+
+- [Troubleshooting Guide](Troubleshooting) - Common issues and solutions
+- [Discord Community](https://discord.gg/4eQbPEETBR) - Real-time support
+- [Development Roadmap](Development-Roadmap) - Planned features and updates
+- [Support & Donations](Social-Media-Donations) - Ways to support the project
