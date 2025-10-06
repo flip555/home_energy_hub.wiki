@@ -163,6 +163,95 @@ When seeking help, include:
 - Connection method and configuration
 - Any relevant automation or configuration details
 
+## Docker & Container Issues
+
+### Docker USB Serial Problems
+
+**Symptoms:**
+- "Device not found" errors in Docker containers
+- Serial port permissions denied
+- Device path changes after container restart
+
+**Solutions:**
+- **Use Device IDs**: Instead of `/dev/ttyUSB0`, use `/dev/serial/by-id/` paths
+  ```bash
+  # Find persistent device IDs
+  ls -la /dev/serial/by-id/
+  ```
+- **Docker Compose Configuration**:
+  ```yaml
+  devices:
+    - /dev/serial/by-id/usb-FTDI_FT232R_USB_UART_XXXXXXXX-if00-port0:/dev/ttyUSB0
+  ```
+- **Check Container Permissions**:
+  ```bash
+  # Check if device is accessible in container
+  docker exec -it homeassistant ls -la /dev/ttyUSB*
+  ```
+
+### Proxmox LXC Issues
+
+**Symptoms:**
+- USB devices not visible in LXC container
+- Permission errors for serial devices
+- Device mapping fails after host reboot
+
+**Solutions:**
+- **LXC Configuration** (`/etc/pve/lxc/XXX.conf`):
+  ```bash
+  lxc.cgroup2.devices.allow: c 188:* rwm
+  lxc.mount.entry: /dev/serial/by-id/usb-FTDI_FT232R_USB_UART_XXXXXXXX-if00-port0 dev/ttyUSB0 none bind,optional,create=file
+  ```
+- **Verify Device Mapping**:
+  ```bash
+  # Check device in container
+  ls -la /dev/ttyUSB*
+  ls -la /dev/serial/by-id/
+  ```
+- **Restart Container** after configuration changes:
+  ```bash
+  pct restart XXX
+  ```
+
+### Proxmox VM USB Passthrough
+
+**Symptoms:**
+- USB device not detected in VM
+- Device disappears after VM restart
+- Permission issues in guest OS
+
+**Solutions:**
+- **Use USB Passthrough by ID** in Proxmox web interface
+- **Command Line Alternative**:
+  ```bash
+  qm set XXX -usb1 host=XXXX:XXXX
+  ```
+- **Verify in Guest OS**:
+  ```bash
+  # Check device detection
+  dmesg | grep tty
+  lsusb
+  ```
+
+### Multi-layer Forwarding (Proxmox > Docker > HA)
+
+For complex setups like Proxmox > Docker > Home Assistant:
+
+1. **Proxmox Level**: Pass USB device to VM/LXC
+2. **Docker Level**: Pass device to container via docker-compose
+3. **Home Assistant**: Configure integration with correct device path
+
+**Example Proxmox LXC + Docker:**
+```bash
+# Proxmox LXC config
+lxc.cgroup2.devices.allow: c 188:* rwm
+lxc.mount.entry: /dev/serial/by-id/usb-FTDI_FT232R_USB_UART_XXXXXXXX-if00-port0 dev/ttyUSB0 none bind,optional,create=file
+
+# Docker compose in LXC
+devices:
+  - /dev/ttyUSB0:/dev/ttyUSB0
+```
+
 ## Known Limitations
 
 - **Seplos V2**: Maximum 4 battery addresses (0x00-0x03)
@@ -170,6 +259,7 @@ When seeking help, include:
 - **USB Serial**: May require driver installation on some systems
 - **GEO IHD**: Dependent on device API availability
 - **Architecture**: v2.0.0+ uses modular design with separate connectors and integrations
+- **Container Environments**: Require proper USB device passthrough configuration
 
 ## Additional Resources
 

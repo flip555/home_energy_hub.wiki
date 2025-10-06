@@ -18,6 +18,79 @@
 2. Copy the `home_energy_hub` folder to your `config/custom_components/` directory
 3. Restart Home Assistant
 
+## Docker & Container Installation
+
+When running Home Assistant in Docker or other container environments, additional configuration is required for USB/serial device access.
+
+### Docker Compose Setup
+
+Add the following to your `docker-compose.yml` to pass through USB serial devices:
+
+```yaml
+services:
+  homeassistant:
+    # ... existing configuration ...
+    devices:
+      # Method 1: Pass specific device by path (may change)
+      - /dev/ttyUSB0:/dev/ttyUSB0
+      
+      # Method 2: Pass by device ID (recommended - persistent)
+      - /dev/serial/by-id/usb-FTDI_FT232R_USB_UART_XXXXXXXX-if00-port0:/dev/ttyUSB0
+      
+      # Method 3: Pass all serial devices (use with caution)
+      - /dev/serial:/dev/serial
+```
+
+### Finding Your Serial Device
+
+To find the correct device path, run these commands on the host system:
+
+```bash
+# List all serial devices
+ls -la /dev/ttyUSB* /dev/ttyACM*
+
+# List by ID (persistent across reboots)
+ls -la /dev/serial/by-id/
+
+# Get detailed device information
+udevadm info -a -n /dev/ttyUSB0
+```
+
+### Proxmox LXC Setup
+
+For Proxmox LXC containers, enable device passthrough:
+
+1. **Edit LXC configuration** (`/etc/pve/lxc/XXX.conf`):
+   ```bash
+   lxc.cgroup2.devices.allow: c 188:* rwm
+   lxc.mount.entry: /dev/serial/by-id/usb-FTDI_FT232R_USB_UART_XXXXXXXX-if00-port0 dev/ttyUSB0 none bind,optional,create=file
+   ```
+
+2. **Restart the container**:
+   ```bash
+   pct restart XXX
+   ```
+
+### Proxmox VM Setup
+
+For Proxmox VMs with USB passthrough:
+
+1. **Identify the USB device**:
+   ```bash
+   lsusb
+   ls -la /dev/serial/by-id/
+   ```
+
+2. **Add USB device to VM** via Proxmox web interface:
+   - Go to VM > Hardware > Add > USB Device
+   - Select your USB-to-serial adapter
+   - Use by-id path for persistence
+
+3. **Alternative: Command line**:
+   ```bash
+   qm set XXX -usb1 host=XXXX:XXXX
+   ```
+
 ## Requirements
 
 - Home Assistant 2023.12.0 or later
