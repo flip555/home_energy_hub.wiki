@@ -37,19 +37,49 @@ Choose between two connection methods:
 
 ## GEO IHD Configuration
 
-### API Setup
+### Account Setup
 
-- **API Endpoint**: URL of your GEO IHD API
-- **Authentication**: API keys or credentials as required
-- **Poll Interval**: Data refresh rate for energy monitoring
+Before configuring the integration, you need to set up your GEO IHD account and obtain API credentials.
+
+#### Getting Started with GEO IHD API
+
+1. **Create GEO Account**:
+   - Visit the [GEO Together Developer Portal](https://support.geotogether.com/en/support/solutions/folders/7000042369)
+   - Follow the official setup guide to create your developer account
+   - Register your application to obtain API credentials
+
+2. **Required Credentials**:
+   - **Email**: Your GEO account email address
+   - **Password**: Your GEO account password
+
+3. **API Access**:
+   - The integration uses GEO's official API endpoints
+   - No additional API keys required beyond your account credentials
+   - Data is retrieved using secure authentication
+
+### Integration Setup
+
+- **API Endpoint**: Automatically configured (uses official GEO API)
+- **Authentication**: Your GEO account email and password
+- **System ID**: Your specific GEO system identifier
+- **Poll Interval**: Data refresh rate for energy monitoring (default: 30 seconds)
+
+### Troubleshooting Account Setup
+
+If you encounter issues with GEO IHD setup:
+
+- **Verify Account**: Ensure your GEO account is active and working
+- **Check System ID**: Confirm your system ID is correct
+- **Network Access**: Ensure Home Assistant can reach GEO API endpoints
+- **Official Support**: For account issues, contact [GEO Together Support](https://support.geotogether.com/en/support/solutions/folders/7000042369)
 
 ## Device Categories
 
 ### Battery Systems
-- **Seplos V2 BMS**: Advanced battery management with 160+ sensors
+- **Seplos V2 BMS**: Advanced battery management with 167 sensors (80 BMS + 87 Settings)
 
 ### Energy Monitors
-- **GEO IHD**: Real-time energy consumption monitoring
+- **GEO IHD**: Real-time energy consumption monitoring with 18 sensors (9 Electricity + 9 Gas)
 
 *Check the [Development Roadmap](Development-Roadmap) for planned future integrations*
 

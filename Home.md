@@ -20,7 +20,7 @@ Home Energy Hub is a modular Home Assistant custom component for integrating ene
 
 - **Modular Architecture**: Clear separation between connectors, integrations, and core components
 - **Multiple Connection Methods**: USB Serial, Telnet Serial, HTTP API
-- **Comprehensive Monitoring**: 160+ sensors for detailed battery and energy data
+- **Comprehensive Monitoring**: 167 sensors for Seplos V2 BMS, 18 sensors for GEO IHD
 - **Clean Device Organization**: Separate devices for operational data and settings
 - **Extensible Platform**: Easy to add new device integrations
 

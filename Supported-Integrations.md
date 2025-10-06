@@ -9,7 +9,7 @@ The Seplos V2 BMS integration provides comprehensive monitoring for Seplos V2 ba
 #### Features
 - **Dual Device Support**: Automatically creates separate BMS and Settings devices
 - **Multiple Connection Methods**: USB Serial and Telnet Serial
-- **Comprehensive Sensor Coverage**: 160+ sensors including:
+- **Comprehensive Sensor Coverage**: 167 sensors total (80 BMS + 87 Settings) including:
   - Cell voltages and temperatures
   - Battery capacity and state of charge
   - Current, voltage, and power measurements
@@ -33,8 +33,9 @@ The Seplos V2 BMS integration provides comprehensive monitoring for Seplos V2 ba
 The GEO IHD integration provides energy monitoring for GEO in-home displays via HTTP API.
 
 #### Features
-- **Electricity Monitoring**: Real-time power consumption
-- **Gas Monitoring**: Gas usage tracking (if supported by device)
+- **Dual Device Support**: Separate devices for Electricity and Gas monitoring
+- **Electricity Monitoring**: Real-time power consumption with 9 sensors
+- **Gas Monitoring**: Gas usage tracking with 9 sensors
 - **HTTP API**: Network-based communication
 - **Real-time Data**: Live energy usage information
 
@@ -79,8 +80,8 @@ The GEO IHD integration provides energy monitoring for GEO in-home displays via 
 
 | Integration | Connection Methods | Sensors | Devices | Use Case |
 |-------------|-------------------|---------|---------|----------|
-| Seplos V2 BMS | USB Serial, Telnet | 160+ | 2 (BMS + Settings) | Battery monitoring |
-| GEO IHD | HTTP API | 10+ | 1 | Energy monitoring |
+| Seplos V2 BMS | USB Serial, Telnet | 167 | 2 (BMS + Settings) | Battery monitoring |
+| GEO IHD | HTTP API | 18 | 2 (Electricity + Gas) | Energy monitoring |
 
 ## Adding New Integrations
 
