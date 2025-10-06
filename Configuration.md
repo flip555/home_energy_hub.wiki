@@ -18,15 +18,17 @@ Home Energy Hub v2.0.0+ uses a unified configuration flow with category-based or
 
 Choose between two connection methods:
 
-#### USB-RS485 Serial
+#### ✅ USB-RS485 Serial (Tested)
 - **Serial Port**: Device path (e.g., `/dev/ttyUSB0`, `COM3`)
 - **Baud Rate**: 19200 (Seplos V2 standard)
 - **Use Case**: Direct connection via USB-to-RS485 adapter
+- **Status**: Tested with single Seplos V2 battery pack
 
-#### Telnet Serial  
+#### 🧪 Telnet Serial (Untested)
 - **Host**: IP address or hostname of your serial-to-telnet bridge
 - **Port**: Default 23, or custom port if configured
 - **Use Case**: Network-connected setups using ser2net, ESP8266/ESP32 serial servers
+- **Status**: Code implemented but not yet tested - community feedback welcome
 
 ### Seplos-Specific Settings
 
