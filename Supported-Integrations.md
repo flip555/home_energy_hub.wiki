@@ -23,8 +23,8 @@ The Seplos V2 BMS integration provides comprehensive monitoring for Seplos V2 ba
 - **Proper Device Info**: Manufacturer, model, and software version details
 
 #### Connection Methods
-- **USB-RS485 Serial**: Direct connection via USB-to-RS485 adapter
-- **Telnet Serial**: Network-based connection via serial-to-telnet bridges
+- **✅ USB-RS485 Serial**: Direct connection via USB-to-RS485 adapter (tested with single battery pack)
+- **🧪 Telnet Serial**: Network-based connection via serial-to-telnet bridges (untested)
 
 ## Energy Monitors
 
@@ -41,16 +41,18 @@ The GEO IHD integration provides energy monitoring for GEO in-home displays via 
 
 ## Connector Types
 
-### USB-RS485 Serial
+### ✅ USB-RS485 Serial (Tested)
 - Direct connection to compatible devices
 - Requires physical serial port access
 - Baud rate: 19200 (Seplos V2 standard)
+- **Tested with**: Single Seplos V2 battery pack
 
-### Telnet Serial
+### 🧪 Telnet Serial (Untested)
 - Network-based serial connection via telnet
 - Compatible with ser2net, ESP8266/ESP32 serial servers
 - Ideal for remote or network-connected setups
 - Same protocol as USB serial, different transport
+- **Status**: Code implemented but not yet tested
 
 ### HTTP API
 - RESTful API communication
@@ -78,10 +80,10 @@ The GEO IHD integration provides energy monitoring for GEO in-home displays via 
 
 ## Integration Comparison
 
-| Integration | Connection Methods | Sensors | Devices | Use Case |
-|-------------|-------------------|---------|---------|----------|
-| Seplos V2 BMS | USB Serial, Telnet | 167 | 2 (BMS + Settings) | Battery monitoring |
-| GEO IHD | HTTP API | 18 | 2 (Electricity + Gas) | Energy monitoring |
+| Integration | Connection Methods | Sensors | Devices | Use Case | Status |
+|-------------|-------------------|---------|---------|----------|---------|
+| Seplos V2 BMS | ✅ USB-RS485 Serial<br>🧪 Telnet Serial | 167 | 2 (BMS + Settings) | Battery monitoring | Single pack tested |
+| GEO IHD | ✅ HTTP API | 18 | 2 (Electricity + Gas) | Energy monitoring | Tested |
 
 ## Adding New Integrations
 
