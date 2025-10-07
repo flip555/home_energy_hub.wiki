@@ -75,6 +75,31 @@ If you encounter issues with GEO IHD setup:
 - **Network Access**: Ensure Home Assistant can reach GEO API endpoints
 - **Official Support**: For account issues, contact [GEO Together Support](https://support.geotogether.com/en/support/solutions/folders/7000042369)
 
+## IOG-Ohme Slots Configuration
+
+### Overview
+
+Track IOG "active charging" when using Ohme chargers, useful for knowing when your Ohme charger has activated Octopus's cheaper household rate. Works with Ohme Integration or any sensor with power W/kW unit of measure (Smart plug, shelly, R4850g2, etc).
+
+### Configuration Settings
+
+- **Name Prefix**: Prefix for all created entities (e.g., 'IOG' creates 'IOG Active Charging Duration Slot 00')
+- **Enable Charge Mode Check**: When enabled, checks if charge mode matches the specified value. Requires Ohme Integration. Disable if you only want to track power.
+- **Charge Mode Entity**: Select entity that controls charge mode (e.g., select.ohme_home_pro_charge_mode)
+- **Charge Mode Value**: Value that indicates smart charging mode (e.g., 'smart_charge', 'Smart Charge')
+- **Power Entity**: Power sensor that measures charging power (must use W or kW units)
+- **Power Threshold**: Minimum power in watts to consider charging active (e.g., 1700W)
+- **Activation Threshold**: Minutes of charging required to activate the cheap slot (e.g., 5 minutes)
+- **Update Interval**: How often to update sensor states (10-30 seconds recommended)
+
+### How It Works
+
+The integration tracks charging activity during two time slots:
+- **Slot 00**: 00-29 minutes of each hour
+- **Slot 30**: 30-59 minutes of each hour
+
+It monitors both power consumption and charge mode to determine when charging is active during these slots, helping you track when your charger activates cheaper electricity rates.
+
 ## Device Categories
 
 ### Battery Systems
@@ -82,6 +107,9 @@ If you encounter issues with GEO IHD setup:
 
 ### Energy Monitors
 - **GEO IHD**: Real-time energy consumption monitoring with 18 sensors (9 Electricity + 9 Gas)
+
+### Helper Services
+- **IOG-Ohme Slots**: Track active charging during cheap electricity slots
 
 *Check the [Development Roadmap](Development-Roadmap) for planned future integrations*
 

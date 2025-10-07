@@ -39,6 +39,30 @@ The GEO IHD integration provides energy monitoring for GEO in-home displays via 
 - **HTTP API**: Network-based communication
 - **Real-time Data**: Live energy usage information
 
+## Helper Services
+
+### IOG-Ohme Slots
+
+Track active charging during cheap electricity slots for Ohme chargers or any power sensor.
+
+#### Features
+- **Time Slot Tracking**: Monitors charging activity in two 30-minute slots (00-29 and 30-59)
+- **Flexible Power Sources**: Works with Ohme Integration or any power sensor (W/kW units)
+- **Smart Charge Mode Detection**: Optional charge mode entity checking
+- **Activation Threshold**: Configurable minutes required to activate cheap slot
+- **Real-time Duration Tracking**: Live tracking of active charging minutes per slot
+
+#### Configuration Options
+- **Power Entity**: Any power sensor with W or kW units (Ohme, Smart plug, shelly, R4850g2, etc)
+- **Charge Mode Entity**: Optional select entity for smart charge mode detection
+- **Power Threshold**: Minimum power to consider charging active (e.g., 1700W)
+- **Activation Threshold**: Minutes of charging required to activate cheap slot (e.g., 5 minutes)
+
+#### Use Case
+- Track when Ohme charger activates Octopus's cheaper household rate
+- Monitor EV charging activity during specific time windows
+- Create automations based on active charging duration
+
 ## Connector Types
 
 ### ✅ USB-RS485 Serial (Tested)
@@ -59,6 +83,11 @@ The GEO IHD integration provides energy monitoring for GEO in-home displays via 
 - Suitable for network-connected devices with web interfaces
 - Supports authentication and secure connections
 
+### Helper Service (No External Connection)
+- Uses existing Home Assistant entities
+- No external device communication required
+- Monitors and processes local sensor data
+
 ## Device Structure
 
 ### Seplos V2 Device Organization
@@ -78,12 +107,18 @@ The GEO IHD integration provides energy monitoring for GEO in-home displays via 
 - **Energy Metrics**: Electricity and gas consumption
 - **Real-time Power**: Current power usage measurements
 
+### IOG-Ohme Slots Device Organization
+- **Multiple Sensors**: Duration tracking for both time slots
+- **Binary Sensor**: Cheap slot activation status
+- **Configuration Entities**: Settings for power threshold and activation minutes
+
 ## Integration Comparison
 
 | Integration | Connection Methods | Sensors | Devices | Use Case | Status |
 |-------------|-------------------|---------|---------|----------|---------|
 | Seplos V2 BMS | ✅ USB-RS485 Serial<br>🧪 Telnet Serial | 167 | 2 (BMS + Settings) | Battery monitoring | Single pack tested |
 | GEO IHD | ✅ HTTP API | 18 | 2 (Electricity + Gas) | Energy monitoring | Tested |
+| IOG-Ohme Slots | ✅ Helper Service | 3+ | 1 (IOG Slots) | Charging tracking | Tested |
 
 ## Adding New Integrations
 
@@ -113,6 +148,12 @@ The following integrations are planned for future releases. Check the [Developme
 - Supports electricity and gas monitoring (device-dependent)
 - Requires network connectivity to IHD device
 - Uses asynchronous HTTP requests for real-time data
+
+### IOG-Ohme Slots
+- Compatible with any power sensor using W or kW units
+- Works with Ohme Integration for charge mode detection
+- Requires Home Assistant entities for power and optional charge mode
+- No external device communication required
 
 ## Getting Help
 
