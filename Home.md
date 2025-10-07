@@ -11,6 +11,7 @@ Welcome to the Home Energy Hub documentation! This wiki contains comprehensive g
 - [Development](Development)
 - [Development Roadmap](Development-Roadmap)
 - [Support & Donations](Social-Media-Donations)
+- [Related Projects](Related-Projects) - Complementary integrations that work well with Home Energy Hub
 
 ## Overview
 
