@@ -7,6 +7,7 @@ Welcome to the Home Energy Hub documentation! This wiki contains comprehensive g
 - [Installation Guide](Installation)
 - [Configuration Guide](Configuration)
 - [Supported Integrations](Supported-Integrations)
+- [Upgrade Notes](Upgrade-Notes)
 - [Troubleshooting](Troubleshooting)
 - [Development](Development)
 - [Development Roadmap](Development-Roadmap)
